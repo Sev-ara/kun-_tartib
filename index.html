@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurora Stars Tasks</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: #0a0f1a;
+        }
+
+        /* Aurora fon */
+        .aurora-bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .aurora {
+            position: absolute;
+            top: 0; left: 0; width: 200%; height: 100%;
+            background: linear-gradient(90deg, transparent 0%, rgba(70,240,140,0.3) 25%, rgba(100,200,255,0.4) 50%, rgba(200,120,255,0.3) 75%, transparent 100%);
+            filter: blur(60px);
+            animation: auroraMove 20s linear infinite;
+            opacity: 0.7;
+        }
+
+        .aurora-1 { top: 10%; height: 40%; animation-duration: 18s; animation-delay: -2s; background: linear-gradient(90deg, transparent 0%, rgba(70,240,140,0.4) 20%, rgba(100,200,255,0.5) 40%, rgba(200,120,255,0.4) 60%, transparent 80%); }
+        .aurora-2 { top: 30%; height: 45%; animation-duration: 22s; animation-delay: -5s; background: linear-gradient(90deg, transparent 0%, rgba(200,120,255,0.3) 15%, rgba(70,240,140,0.4) 35%, rgba(255,180,100,0.5) 55%, transparent 75%); }
+        .aurora-3 { top: 50%; height: 35%; animation-duration: 25s; animation-delay: -8s; background: linear-gradient(90deg, transparent 0%, rgba(255,180,100,0.4) 30%, rgba(200,120,255,0.5) 50%, rgba(70,240,140,0.3) 70%, transparent 90%); }
+        .aurora-4 { top: 70%; height: 30%; animation-duration: 30s; animation-delay: -12s; background: linear-gradient(90deg, transparent 0%, rgba(100,200,255,0.5) 25%, rgba(255,180,100,0.4) 45%, rgba(200,120,255,0.3) 65%, transparent 85%); }
+
+        @keyframes auroraMove {
+            0% { transform: translateX(-10%) skewX(-5deg); }
+            50% { transform: translateX(-30%) skewX(5deg); }
+            100% { transform: translateX(-50%) skewX(-5deg); }
+        }
+
+        /* Yulduzlar */
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1; /* Aurora ustida, container ostida */
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(255,255,255,0.8);
+            animation: starFall linear infinite;
+        }
+
+        @keyframes starFall {
+            0% {
+                transform: translateY(-10vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) translateX(20vw);
+                opacity: 0;
+            }
+        }
+
+        /* Asosiy container */
+        .container {
+            position: relative;
+            z-index: 2; /* Eng yuqori */
+            width: 90%; max-width: 500px;
+            background: rgba(10, 20, 30, 0.5);
+            backdrop-filter: blur(12px);
+            border-radius: 40px;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.25);
+        }
+
+        h1 {
+            text-align: center; color: white; font-weight: 400;
+            font-size: 2.2rem; margin-bottom: 2rem;
+            text-shadow: 0 0 20px rgba(180,240,255,0.8);
+            letter-spacing: 2px;
+        }
+
+        .input-wrapper {
+            display: flex; flex-direction: column; gap: 1.2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .form-control {
+            padding: 16px 24px; border: none; border-radius: 50px;
+            background: rgba(255,255,255,0.25); backdrop-filter: blur(5px);
+            color: white; font-size: 1.2rem; outline: 2px solid transparent;
+            transition: all 0.3s; text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .form-control::placeholder { color: rgba(255,255,255,0.8); font-style: italic; }
+        .form-control:focus { outline: 2px solid #a0d8ff; background: rgba(255,255,255,0.35); }
+
+        .add-btn {
+            padding: 16px 24px; border: none; border-radius: 50px;
+            background: rgba(255,255,255,0.3); backdrop-filter: blur(5px);
+            color: white; font-size: 1.4rem; font-weight: 600; cursor: pointer;
+            transition: 0.2s; border: 1px solid rgba(255,255,255,0.5);
+            box-shadow: 0 8px 0 rgba(0,40,80,0.4); transform: translateY(0);
+            text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .add-btn:hover { background: rgba(255,255,255,0.45); box-shadow: 0 5px 0 rgba(0,40,80,0.4); transform: translateY(3px); }
+        .add-btn:active { transform: translateY(7px); box-shadow: 0 1px 0 rgba(0,40,80,0.4); }
+
+        .task-list {
+            list-style: none; padding: 0; margin: 0;
+            display: flex; flex-direction: column; gap: 12px;
+            max-height: 350px; overflow-y: auto;
+        }
+
+        .task-list li {
+            background: rgba(0,0,0,0.3); backdrop-filter: blur(5px);
+            border-radius: 30px; padding: 8px 16px 8px 8px;
+            display: flex; align-items: center; gap: 14px;
+            transition: 0.2s; border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .task-list li:hover { background: rgba(0,0,0,0.5); transform: scale(1.02); }
+
+        .checkbox {
+            width: 32px; height: 32px; background: rgba(255,255,255,0.2);
+            border-radius: 10px; display: inline-flex; align-items: center;
+            justify-content: center; cursor: pointer; transition: 0.2s;
+            border: 2px solid white; flex-shrink: 0;
+        }
+
+        .checkbox.checked::after {
+            content: "✓"; font-size: 26px; font-weight: bold;
+            color: #b3ffaa; line-height: 1; filter: drop-shadow(0 0 5px #aaffaa);
+        }
+
+        .task-text { flex: 1; color: white; font-size: 1.2rem; word-break: break-word; text-shadow: 0 2px 5px black; }
+
+        .task-list::-webkit-scrollbar { width: 6px; }
+        .task-list::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.3); border-radius: 20px; }
+    </style>
+</head>
+<body>
+    <div class="aurora-bg">
+        <div class="aurora aurora-1"></div>
+        <div class="aurora aurora-2"></div>
+        <div class="aurora aurora-3"></div>
+        <div class="aurora aurora-4"></div>
+    </div>
+    <!-- Yulduzlar -->
+    <div class="stars" id="stars-container"></div>
+
+    <div class="container">
+        <h1>✨ Mening kun tartibim</h1>
+        <div class="input-wrapper">
+            <input type="text" id="taskInput" class="form-control" placeholder="Vazifa yozing..." autofocus>
+            <button class="add-btn" onclick="addTask()">✨ Qo‘shish</button>
+        </div>
+        <ul class="task-list" id="taskList"></ul>
+    </div>
+
+    <script>
+        // Yulduzlarni yaratish
+        function createStars() {
+            const starsContainer = document.getElementById('stars-container');
+            const starCount = 150; // yulduzlar soni
+
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                
+                // Tasodifiy o'lcham
+                const size = Math.random() * 4 + 1; // 1px - 5px
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                
+                // Tasodifiy boshlang'ich pozitsiya
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                
+                // Animatsiya davomiyligi (3s - 10s)
+                const duration = Math.random() * 7 + 3;
+                star.style.animationDuration = duration + 's';
+                
+                // Kechikish (0 - 10s)
+                star.style.animationDelay = Math.random() * 10 + 's';
+                
+                // Yon tomonga siljish miqdori (0 - 30vw)
+                const translateX = Math.random() * 30;
+                star.style.setProperty('--tx', translateX + 'vw');
+                
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // CSS o'zgaruvchisini animatsiyada ishlatish uchun
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes starFall {
+                0% {
+                    transform: translateY(-10vh) translateX(0);
+                    opacity: 0;
+                }
+                10% {
+                    opacity: 1;
+                }
+                90% {
+                    opacity: 1;
+                }
+                100% {
+                    transform: translateY(110vh) translateX(var(--tx, 20vw));
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        createStars();
+
+        // Todo funksiyalari
+        const input = document.getElementById('taskInput');
+        const list = document.getElementById('taskList');
+
+        window.addTask = function() {
+            const text = input.value.trim();
+            if (text === '') {
+                alert('Iltimos, vazifa yozing!');
+                return;
+            }
+            createTaskItem(text);
+            input.value = '';
+            input.focus();
+        };
+
+        function createTaskItem(taskText) {
+            const li = document.createElement('li');
+            const checkBox = document.createElement('span');
+            checkBox.className = 'checkbox';
+            const textSpan = document.createElement('span');
+            textSpan.className = 'task-text';
+            textSpan.innerText = taskText;
+            li.appendChild(checkBox);
+            li.appendChild(textSpan);
+            checkBox.addEventListener('click', function(e) {
+                e.stopPropagation();
+                this.classList.toggle('checked');
+            });
+            list.appendChild(li);
+        }
+
+        function handleKeyPress(e) {
+            if (e.key === 'Enter') {
+                addTask();
+            } else if (e.key === 'Escape') {
+                input.value = '';
+            }
+        }
+        input.addEventListener('keydown', handleKeyPress);
+        window.addEventListener('load', () => input.focus());
+    </script>
+</body>
+</html>
